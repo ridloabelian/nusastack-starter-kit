@@ -152,9 +152,9 @@
       ftScore: "99.76% overall / 100.0% abstain",
       edgeScore: "Standalone Q4_K_M & Q8_0 GGUF",
       delta: "+50.24 pp overall · +98.57 pp abstention",
-      footprintMb: 2500,
-      latencyText: "1-Click Ollama / llama.cpp lokal",
-      sizeText: "Standalone Q4_K_M (~2.5 GB) + Q8_0 (~4.3 GB) + F16 LoRA",
+      footprintMb: 2382,
+      latencyText: "1-Click Ollama / llama.cpp b13097 lokal",
+      sizeText: "Standalone Q4_K_M (2.33 GiB) + Q8_0 (3.99 GiB) + F16 LoRA (126 MiB)",
       notes: "100% tahan indirect prompt injection, 99.29% strict Rupiah args EM (16jt -> 16000000).",
       links: [
         { label: "Model GGUF", url: "https://huggingface.co/ridloabelian/nusaagent-qwen3-4b-gguf" },
