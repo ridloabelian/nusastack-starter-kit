@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nusastack-starter-kit"
+version = "0.9.0"
+description = "5-minute Quickstart, UMKM WhatsApp/Telegram CS Bot, Docker Compose stack, Technical Report & Community Launch Kit for NusaStack Sovereign AI"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
+]
+keywords = ["indonesian-nlp", "nusastack", "umkm", "whatsapp-bot", "telegram-bot", "uu-pdp", "rag", "ollama", "gguf"]
+dependencies = [
+    "nusastack>=2.0.0",
+]
+
+[project.scripts]
+nusastack-umkm-bot = "nusastack_starter.umkm_bot_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

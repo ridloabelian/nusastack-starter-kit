@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaBench Leaderboard · Indonesian Sovereign AI Benchmarks</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="hero">
+      <div class="pill-row">
+        <span class="pill live"><span class="dot"></span> Clean-Room Zero-Leakage Benchmarks</span>
+        <span class="pill">Zero Real Citizen PII (UU-PDP)</span>
+        <span class="pill">Apache-2.0 / MIT Open Weights</span>
+      </div>
+      <h1>NusaBench — Indonesian Sovereign AI Leaderboard</h1>
+      <p class="subtitle">
+        Perbandingan terukur <strong>Untuned Base vs Fine-Tuned vs ONNX / Standalone GGUF</strong> pada ekosistem
+        <strong>NusaStack</strong> across <em>OCR/VLM, Speech ASR, UU-PDP Security, 8K RAG, Agentic Tool-Calling, dan Audit Halusinasi</em>.
+      </p>
+
+      <div class="quickstart-bar">
+        <div class="cmd-chip">
+          <code>pip install nusastack</code>
+          <button class="copy-btn" data-copy="pip install nusastack" type="button">Salin SDK</button>
+        </div>
+        <div class="cmd-chip">
+          <code>ollama run hf.co/ridloabelian/nusaagent-qwen3-4b-gguf:Q4_K_M</code>
+          <button class="copy-btn" data-copy="ollama run hf.co/ridloabelian/nusaagent-qwen3-4b-gguf:Q4_K_M" type="button">Salin 1-Click Ollama</button>
+        </div>
+        <div class="cmd-chip">
+          <code>git clone https://github.com/ridloabelian/nusastack-starter-kit</code>
+          <button class="copy-btn" data-copy="git clone https://github.com/ridloabelian/nusastack-starter-kit" type="button">Salin Starter Kit</button>
+        </div>
+      </div>
+
+      <div class="ext-links">
+        <a href="https://huggingface.co/spaces/ridloabelian/nusastack-playground" target="_blank" rel="noopener">🛡️ NusaStack WASM Playground</a>
+        <a href="https://huggingface.co/spaces/ridloabelian/ecosystem-hub" target="_blank" rel="noopener">🦀 Ecosystem Hub</a>
+        <a href="https://github.com/ridloabelian/nusastack" target="_blank" rel="noopener">📦 NusaStack SDK (GitHub)</a>
+        <a href="https://github.com/ridloabelian/nusastack-starter-kit" target="_blank" rel="noopener">🚀 Starter Kit &amp; UMKM Bot</a>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpi-strip"></section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="filter-group" id="task-filters" role="tablist" aria-label="Filter Tugas Benchmark"></div>
+        <div class="view-controls">
+          <input id="search-input" type="search" placeholder="Cari model, dataset, atau metrik..." />
+          <div class="mode-toggle">
+            <button class="mode-btn active" data-view="accuracy" type="button">Skor Akurasi</button>
+            <button class="mode-btn" data-view="footprint" type="button">Latensi &amp; Footprint</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="table-view" class="table-wrap">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Stage &amp; Proyek</th>
+              <th>Model &amp; Base</th>
+              <th>Suite Unseen &amp; Lisensi</th>
+              <th>Untuned Base</th>
+              <th>Fine-Tuned</th>
+              <th>ONNX / GGUF</th>
+              <th>Peningkatan (Δ)</th>
+              <th>Artefak</th>
+            </tr>
+          </thead>
+          <tbody id="bench-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="footprint-view" class="footprint-grid hidden"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>🔍 Temuan Jujur &amp; Trade-Off Terukur (Anti-Cherry-Picking)</h2>
+        <span class="hint">Seluruh angka diverifikasi dari berkas eval_metrics.json di Hugging Face Hub</span>
+      </div>
+      <div class="findings-grid" id="findings-grid"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
