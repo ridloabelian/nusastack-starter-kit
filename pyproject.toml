@@ -13,12 +13,27 @@ authors = [
     { name = "Ridlo Abelian", email = "4745505+ridloabelian@users.noreply.github.com" },
 ]
 keywords = ["indonesian-nlp", "nusastack", "umkm", "whatsapp-bot", "telegram-bot", "uu-pdp", "rag", "ollama", "gguf"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 dependencies = [
     "nusastack>=2.1.0",
 ]
 
 [project.scripts]
 nusastack-umkm-bot = "nusastack_starter.umkm_bot_server:main"
+
+[project.urls]
+Homepage = "https://github.com/ridloabelian/nusastack-starter-kit"
+Repository = "https://github.com/ridloabelian/nusastack-starter-kit"
+Issues = "https://github.com/ridloabelian/nusastack-starter-kit/issues"
+CoreSDK = "https://github.com/ridloabelian/nusastack"
 
 [tool.setuptools.packages.find]
 where = ["src"]
