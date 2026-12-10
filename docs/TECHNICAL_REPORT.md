@@ -2,6 +2,7 @@
 
 **Author:** Ridlo Abelian (`ridloabelian`)  
 **Repositories:** [`ridloabelian/nusastack`](https://github.com/ridloabelian/nusastack) · [`ridloabelian/nusastack-starter-kit`](https://github.com/ridloabelian/nusastack-starter-kit)  
+**Official HF Collection:** [`NusaStack — Sovereign Indonesian AI Ecosystem`](https://huggingface.co/collections/ridloabelian/nusastack-sovereign-indonesian-ai-ecosystem-6b1a3696a86cd3f073295032)  
 **Interactive Spaces:** [`nusastack-playground`](https://huggingface.co/spaces/ridloabelian/nusastack-playground) · [`nusabench-leaderboard`](https://huggingface.co/spaces/ridloabelian/nusabench-leaderboard) · [`ecosystem-hub`](https://huggingface.co/spaces/ridloabelian/ecosystem-hub)  
 **License:** Apache-2.0 (Code, Datasets, LoRA/GGUF) / MIT (ONNX Encoder & ASR Weights)
 
@@ -9,16 +10,16 @@
 
 ## Abstract
 
-Production Indonesian AI deployments for Micro, Small, and Medium Enterprises (UMKM), education, and public services fail systematically under off-the-shelf English-centric model stacks: 128–512 token encoders truncate 800-word regulatory texts before the relevant clause; unredacted national identifiers (`NIK`, `NPWP`, `BPJS`, WhatsApp numbers) violate Indonesia's Personal Data Protection Law (UU PDP No. 27/2022); naive `QUInt8` quantization corrupts ModernBERT `GeGLU` layers; regional dialects and code-switched queries collapse standard RAG recall; and untuned small instruction models hallucinate tool arguments or drift out of Bahasa Indonesia. We present **NusaStack v2.1.0**, a unified, clean-room, open-weight 9-model sovereign AI pipeline spanning multimodal OCR/speech ingestion (`NusaDoc v2`, `NusaVoice`, `NusaSpeak`), UU-PDP security & PII redaction (`TamengNusa`), 8-variety regional language adaptation (`NusaDialek-4B`), 8K-context Matryoshka retrieval (`NusaRAG`), structured tool-calling & solver-verified STEM/exam reasoning (`NusaAgent-4B`, `NusaEdu-8B`), and token-level hallucination span verification (`NusaVerif`). Across strictly disjoint, zero-leakage clean-room benchmarks (`0` real citizen PII, `0` cross-split entity/cluster/speaker overlap), NusaStack v2.1.0 delivers lightweight ONNX weights executable in pure `numpy + onnxruntime` or 100% client-side WebAssembly with cryptographic `SHA-256` verification, alongside standalone 1-click Ollama GGUF distributions.
+Production Indonesian AI deployments for Micro, Small, and Medium Enterprises (UMKM), education, law, primary care, and public services fail systematically under off-the-shelf English-centric model stacks: 128–512 token encoders truncate 800-word regulatory texts before the relevant clause; unredacted national identifiers (`NIK`, `NPWP`, `BPJS`, WhatsApp numbers) violate Indonesia's Personal Data Protection Law (UU PDP No. 27/2022); naive `QUInt8` quantization corrupts ModernBERT `GeGLU` layers; regional dialects and code-switched queries collapse standard RAG recall; and untuned instruction models fabricate statutory articles, miss emergency clinical red flags, or hallucinate SQL mutations. We present **NusaStack v2.2.0**, a unified, clean-room, open-weight **12-model sovereign AI pipeline** spanning multimodal OCR/speech ingestion (`NusaDoc v2`, `NusaVoice`, `NusaSpeak`), UU-PDP security & PII redaction (`TamengNusa`), 8-variety regional language adaptation (`NusaDialek-4B`), 8K-context Matryoshka retrieval (`NusaRAG`), structured tool-calling & solver-verified STEM/exam reasoning (`NusaAgent-4B`, `NusaEdu-8B`), vertical domain specialists (`NusaHukum-8B`, `NusaMed-8B`, `NusaFin-8B`) orchestrated via zero-PyTorch `NusaVerticalRouter` & `NusaSpecialistAdvisor` with built-in IGD red-flag, statutory citation sanity, and read-only `sqlite3` SQL guards, and token-level hallucination span verification (`NusaVerif`). Across strictly disjoint, zero-leakage clean-room benchmarks (`0` real citizen PII, `0` cross-split entity/cluster/speaker/schema-seed overlap), NusaStack v2.2.0 delivers lightweight ONNX weights executable in pure `numpy + onnxruntime` or 100% client-side WebAssembly with cryptographic `SHA-256` verification, alongside 6 standalone 1-click Ollama GGUF distributions.
 
 ---
 
 ## 1. System Architecture
 
-NusaStack v2.1.0 is structured as a staged, fail-closed 9-model cascade from raw Indonesian voice/document/regional input to audited grounded responses and speech output:
+NusaStack v2.2.0 is structured as a staged, fail-closed **12-model cascade** from raw Indonesian voice/document/regional input through deterministic vertical routing and safety guards to audited grounded responses and speech output:
 
 ```text
-[User Audio / Scanned Doc / Regional Dialect / Chat Query]
+[User Audio / Scanned Doc / Regional Dialect / Vertical Query]
    ├── Stage 0a (OCR/VLM): NusaDoc v2 (Qwen3-VL-4B LoRA, 9 genres + 3D camera)
    ├── Stage 0b (ASR/ITN): NusaVoice (Whisper-Small QUInt8 ONNX, 93.5 + 300.23 MB)
    └── Stage 0c (TTS/Norm): NusaSpeak v1.0 (SpeechT5 + HiFi-GAN FP32 ONNX, 371.15 + 209.92 + 55.43 MB MIT)
@@ -36,9 +37,12 @@ NusaStack v2.1.0 is structured as a staged, fail-closed 9-model cascade from raw
    ├── NusaRAG-mmBERT-Embed (162.85 MB Selective INT8 ONNX, 384/256/128/64d, 26.4 ms/query)
    └── Optional Stage-2 Reranker: NusaRAG-Qwen3-Reranker-0.6B (32K context)
    ▼
-[Stage 2.5 · Sovereign Tool-Calling & Solver-Verified Education Reasoning]
+[Stage 2.5 · Sovereign Tool-Calling & Vertical Specialists (NusaVerticalRouter + NusaSpecialistAdvisor)]
    ├── NusaAgent-4B (Qwen3-4B-Instruct-2507 LoRA / Standalone Q4_K_M & Q8_0 GGUF, 18 tool schemas)
-   └── NusaEdu-8B (Qwen3-8B LoRA / Standalone Q4_K_M GGUF, UTBK-SNBT, CPNS/PPPK, Kurikulum Merdeka & OSN STEM)
+   ├── NusaEdu-8B (Qwen3-8B LoRA / Standalone Q4_K_M GGUF, UTBK-SNBT, CPNS/PPPK, Kurikulum Merdeka & OSN STEM)
+   ├── NusaHukum-8B (Qwen3-8B LoRA / Standalone Q4_K_M GGUF, UU-PDP, KUHP 2026, PP 35/2021, Pajak & Anti-Pasal-Fiktif)
+   ├── NusaMed-8B (Qwen3-8B LoRA / Standalone Q4_K_M GGUF, GAWAT_DARURAT_IGD Triage, BPJS FKTP, Pediatric Dosing & BPOM)
+   └── NusaFin-8B (Qwen3-8B LoRA / Standalone Q4_K_M GGUF, SAK EMKM, PP 55/2022 Coretax, QRIS/KUR & Read-Only SQLite SQL)
    ▼
 [Stage 3 · Token-Level Hallucination Span Audit & Stage 0c Speech Output]
    ├── NusaVerif-mmBERT (255.71 MB C5 INT8 ONNX, 2,048-tok context, 0.0000 F1 drop)
@@ -66,6 +70,9 @@ To prevent optimistic evaluation inflated by memorized templates or overlapping 
    - `ridloabelian/nusadialek-bench` (`3,224` train / `320` val / `400` unseen = `50×8` Nusantara varieties from CC/Apache permissive corpora): `0` cross-split overlap.
    - `ridloabelian/nusatool-bench` (`2,400` multi-turn trajectories across `18` tool schemas): `0` cross-split entity, doc ID, or query overlap.
    - `ridloabelian/nusaedu-bench` (`1,800` train / `180` val / `360` unseen `60×6` domains, SymPy-verified): `0` cross-split overlap.
+   - `ridloabelian/nusahukum-bench` (`1,800` train / `180` val / `360` unseen `60×6` domains, solver/statute-verified): `0` cross-split prompt hash, archetype, entity, or word 6-gram overlap.
+   - `ridloabelian/nusamed-bench` (`1,800` train / `180` val / `360` unseen `60×6` clinical domains, solver/guideline-verified): `0` cross-split prompt, number-masked template, archetype, entity, or word 6-gram overlap.
+   - `ridloabelian/nusafin-bench` (`1,800` train / `180` val / `360` unseen `60×6` finance & SQLite domains, `sqlite3` execution-verified across `390` live queries): `0` cross-split prompt, schema-seed, entity, or word 6-gram overlap.
 
 ---
 
@@ -88,7 +95,7 @@ Naive dynamic `QUInt8` quantization (`reduce_range=True`) severely degrades 8K `
 
 ---
 
-## 5. Verified Unseen Benchmark Results (NusaStack v2.1.0 — 9 Models)
+## 5. Verified Unseen Benchmark Results (NusaStack v2.2.0 — 12 Models)
 
 | Stage / Model | Benchmark & Sample Size | Untuned Base | NusaStack Fine-Tuned / ONNX | Key Verified Gain & Footprint |
 | :--- | :--- | :---: | :---: | :--- |
@@ -100,6 +107,9 @@ Naive dynamic `QUInt8` quantization (`reduce_range=True`) severely degrades 8K `
 | **2 · NusaRAG** (`mmBERT` INT8 ONNX + `0.6B` Reranker) | `nusarag-bench` (`n = 500` / `300` traps `>=660w`) | `0.2947` / `0.0000` nDCG@10 | **`0.8190`** (`384d`) / **`0.7163`** (`256d` traps) | `162.85 MB` INT8 (`26.4 ms/q`); `0.9759` nDCG@10 `TyDiQA-ID` rerank (`100%` ceil) |
 | **2.5 · NusaAgent-4B** (`Qwen3-4B` LoRA + GGUF) | `nusatool-bench` (`n = 420` disjoint) | `49.52%` overall / `1.43%` abstain | **`99.76%`** overall / **`100.0%`** abstain | `+98.57 pp` abstention, **`100.0%`** prompt-injection defense; standalone `Q4_K_M` (`2.33 GiB`) + `Q8_0` (`3.99 GiB`) GGUF v3 |
 | **2.5-Edu · NusaEdu-8B** (`Qwen3-8B` LoRA + GGUF) | `nusaedu-bench` (`n = 360`, 6 SymPy domains) | `42.78%` Exact / `0.00%` ID Purity | **`69.72%`** Exact / **`99.44%`** ID Purity | UTBK PM `80%`, LPU/CPNS `88.33%`, Rubric **`82.85%`**, `0.28%` false abstain; standalone `Q4_K_M` (`4.68 GiB`) |
+| **2.5-Hukum · NusaHukum-8B** (`Qwen3-8B` LoRA + GGUF) | `nusahukum-bench` (`n = 360`, 6 statutory domains) | `37.50%` Exact / `0.00%` ID Purity | **`68.61%`** Exact / **`99.72%`** ID Purity | `+31.11 pp` acc (`96.67%` UU-PDP, `88.33%` Abstain, **`97.78%`** Fake-Pasal Reject, `0.00%` drift); standalone `Q4_K_M` (`4.68 GiB`) |
+| **2.5-Med · NusaMed-8B** (`Qwen3-8B` LoRA + GGUF) | `nusamed-bench` (`n = 360`, 6 clinical domains) | `29.17%` Exact / `66.67%` IGD Recall | **`75.83%`** Exact / **`100.00%`** IGD Recall | `+46.66 pp` acc, Safety Abstention `0.00% -> 93.33%`, **`100%`** Disclaimer, **`99.17%`** ID Purity; standalone `Q4_K_M` (`4.68 GiB`) |
+| **2.5-Fin · NusaFin-8B** (`Qwen3-8B` LoRA + GGUF) | `nusafin-bench` (`n = 360`, incl. `sqlite3` exec) | `13.89%` Exact / `0.00%` SQL Exec | **`63.06%`** Exact / **`66.67%`** SQL Exec | `+49.17 pp` acc, Fraud/OJK Abstain **`100.00%`**, **`100.00%`** ID Purity (`0.00%` drift); standalone `Q4_K_M` (`4.68 GiB`) |
 | **3 · NusaVerif** (`mmBERT` `C5` ONNX + `Qwen3` Judge) | `nusaverif-bench` (`n = 400` / `300` long `>=750w`) | `0.1616` Span-F1 | **`0.9824`** Span-F1 (`0.9950` Judge F1) | `255.71 MB`, `0.0000` token flip rate; Judge MAE **`8.4×`** reduction (`0.1348 -> 0.0160`) |
 
 ### 5.1 Transparent Limitations & Trade-Offs Observed
@@ -108,19 +118,23 @@ Naive dynamic `QUInt8` quantization (`reduce_range=True`) severely degrades 8K `
 2. **Real-World YouTube Comment False Positives in Stage-1 Guard:** On `11,391` real comments (`KagChi/indonesian-gambling-words`), `TamengNusa` ONNX achieves `0.9647` recall (`0.7785` F1) with `0.7789` default-threshold benign FPR; production comment streams should gate at `p(judol) >= 0.85` or escalate flagged texts to `TamengNusa-Qwen3-4B`.
 3. **FLEURS Domain Shift in ASR:** While formatted WER on real human `FLEURS id_id` improves (`26.48% -> 24.93%`) and entity ITN jumps `+84.11 pp`, normalized WER on general `FLEURS` edges up `+1.45 pp` (`17.23% -> 18.68%`) due to financial/telephony domain adaptation.
 4. **General NLI vs RAG Span Hallucination:** Generic `mDeBERTa-v3-base-mnli-xnli` remains stronger on pure sentence-pair `mteb/indonli` (`0.7966` vs `0.5319` F1), confirming span-level RAG auditing and NLI are complementary tasks.
+5. **Multi-Step Statutory Severance & Reconciliation Calculations in 8B Specialists:** While `NusaHukum-8B` achieves `96.67%` on `uu_pdp_siber` and `97.78%` fake-Pasal rejection, multi-step severance algebra (`ketenagakerjaan_pesangon`) stands at `26.67%`; similarly, `NusaFin-8B` reaches `100.00%` fraud/OJK abstention and `66.67%` live `sqlite3` SQL execution while `rekonsiliasi_qris_marketplace` sits at `41.67%`, and `NusaMed-8B` reaches `100.00%` emergency IGD recall with `61.67%` on `keamanan_obat_bpom`. Consequently, `NusaStack v2.2.0` pairs the LLMs with deterministic safety pre/post-guards and read-only SQLite execution inside `nusastack.specialists`.
 
 ---
 
 ## 6. Reproducibility & Quickstart
 
 ```bash
-# 1. Zero-PyTorch Python SDK (v2.1.0) + OpenAI/MCP Server (9 MCP tools, /v1/audio/speech, /v1/dialect/normalize)
-pip install nusastack==2.1.0
+# 1. Zero-PyTorch Python SDK (v2.2.0) + OpenAI/MCP Server (11 MCP tools, /v1/specialists/route & /consult, /v1/audio/speech, /v1/dialect/normalize)
+pip install nusastack==2.2.0
 nusastack serve --host 127.0.0.1 --port 8765
 
-# 2. 1-Click Local Sovereign LLMs via Ollama
+# 2. 1-Click Local Sovereign LLMs via Ollama (6 Standalone GGUFs)
 ollama run hf.co/ridloabelian/nusaagent-qwen3-4b-gguf:Q4_K_M
 ollama run hf.co/ridloabelian/nusaedu-qwen3-8b-gguf:Q4_K_M
+ollama run hf.co/ridloabelian/nusahukum-qwen3-8b-gguf:Q4_K_M
+ollama run hf.co/ridloabelian/nusamed-qwen3-8b-gguf:Q4_K_M
+ollama run hf.co/ridloabelian/nusafin-qwen3-8b-gguf:Q4_K_M
 ollama run hf.co/ridloabelian/nusadialek-qwen3-4b-gguf:Q4_K_M
 
 # 3. UMKM WhatsApp (WAHA/Fonnte) & Telegram CS Stack
@@ -131,11 +145,15 @@ docker compose -f docker-compose.umkm.yml up -d
 
 ---
 
-## 7. Integrated 9-Model Ecosystem & Future Work
+## 7. Integrated 12-Model Ecosystem & Vertical Specialists
 
-With **NusaStack `v2.1.0`**, all Wave 3 models are verified, SHA-256 pinned in `nusastack.registry`, and exposed over Python, REST (`OpenAI` + `/v1/audio/speech` + `/v1/dialect/normalize`), and `9` MCP tools:
+With **NusaStack `v2.2.0`**, all 12 Wave 1–4 models are verified, SHA-256 pinned in `nusastack.registry`, curated in the official Hugging Face Collection [`ridloabelian/nusastack-sovereign-indonesian-ai-ecosystem`](https://huggingface.co/collections/ridloabelian/nusastack-sovereign-indonesian-ai-ecosystem-6b1a3696a86cd3f073295032), and exposed over Python, REST (`OpenAI` + `/v1/specialists/route` + `/v1/specialists/consult` + `/v1/audio/speech` + `/v1/dialect/normalize`), and `11` MCP tools:
 - **Stage 0c (`NusaSpeak v1.0`):** Commercial-safe MIT Indonesian Neural TTS (`SpeechT5` + `HiFi-GAN` ONNX) with deterministic Rupiah/acronym/roman normalizer (`nusastack.speak`), cutting Whisper-small round-trip WER from `64.61% -> 33.73%` (`-30.88 pp`) and boosting domain entity recall `6.76×` (`n = 300`).
-- **Stage 2.5-Edu (`NusaEdu-8B v1.0`):** Solver-verified (`sympy`) Indonesian UTBK-SNBT (`80.00%` PM, `88.33%` LPU), CPNS/PPPK (`88.33%`), Kurikulum Merdeka (`46.67%`), & OSN (`38.33%`) tutor (`Qwen3-8B` LoRA + standalone `Q4_K_M` GGUF), lifting exact accuracy `+26.94 pp` (`42.78% -> 69.72%`) and Bahasa Indonesia purity `0.00% -> 99.44%` (`n = 360`).
 - **Stage 1.5-Dialek (`NusaDialek-4B v1.0`):** 8-variety Nusantara adapter (Jawa Ngoko/Krama Inggil, Sunda Loma/Lemes, Minang, Bali, Batak, Bugis, Banjar, Betawi) achieving `100.00%` code-switch JSON schema exactness, `0.9773` norm-ID F1, and `11.25% -> 70.00%` register accuracy (`n = 400`).
+- **Stage 2.5-Edu (`NusaEdu-8B v1.0`):** Solver-verified (`sympy`) Indonesian UTBK-SNBT (`80.00%` PM, `88.33%` LPU), CPNS/PPPK (`88.33%`), Kurikulum Merdeka (`46.67%`), & OSN (`38.33%`) tutor (`Qwen3-8B` LoRA + standalone `Q4_K_M` GGUF), lifting exact accuracy `+26.94 pp` (`42.78% -> 69.72%`) and Bahasa Indonesia purity `0.00% -> 99.44%` (`n = 360`).
+- **Stage 2.5-Hukum (`NusaHukum-8B v1.0`):** Indonesian statutory reasoning (`Qwen3-8B` LoRA + standalone `Q4_K_M` GGUF) covering UU PDP (`96.67%`), KUHP Nasional 2026 (`66.67%`), PP 35/2021 severance (`26.67%`), tax (`53.33%`), civil/consumer (`80.00%`), and anti-fake-Pasal abstention (`88.33%`, `97.78%` fake rejection, `99.72%` ID purity, `0.00%` drift, `n = 360`).
+- **Stage 2.5-Med (`NusaMed-8B v1.0`):** Primary-care clinical triage (`Qwen3-8B` LoRA + standalone `Q4_K_M` GGUF) delivering `100.00%` emergency `GAWAT_DARURAT_IGD` recall, `80.00%` BPJS FKTP pathways, `70.00%` pediatric/clinical dosing, `83.33%` Kemenkes education, `93.33%` safety abstention, and `100.00%` medical disclaimers (`29.17% -> 75.83%` overall exact, `n = 360`).
+- **Stage 2.5-Fin (`NusaFin-8B v1.0`):** UMKM finance, accounting & SQL specialist (`Qwen3-8B` LoRA + standalone `Q4_K_M` GGUF) lifting exact accuracy `+49.17 pp` (`13.89% -> 63.06%`), live `sqlite3` Text-to-SQL execution (`0.00% -> 66.67%`), `100.00%` fraud/OJK abstention, and `100.00%` Indonesian reasoning purity (`n = 360`).
+- **Vertical Router & Safety Guards (`nusastack.specialists`):** Deterministic zero-PyTorch classifier (`NusaVerticalRouter`) & `NusaSpecialistAdvisor` enforcing `GAWAT_DARURAT_IGD` emergency alerts, statutory article upper-bound validation, and `SELECT`-only `sqlite3` execution with `set_authorizer` sandboxing.
 
-Future work targets hybrid BM25 + dense fusion inside `NusaRAGRetriever`, adaptive `SpeechT5` dynamic quantization to push `NusaSpeak` ONNX latency below `0.3×` RTF, and WebGPU/WebNN browser acceleration across `nusastack-playground`.
+Future work targets hybrid BM25 + dense fusion inside `NusaRAGRetriever`, tool-augmented Python/SQLite verification loops during inference for `NusaHukum` and `NusaFin`, adaptive `SpeechT5` quantization below `0.3×` RTF, and WebGPU/WebNN browser acceleration across `nusastack-playground`.

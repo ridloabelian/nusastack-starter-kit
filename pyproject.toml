@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nusastack-starter-kit"
-version = "1.0.0"
-description = "5-minute Quickstart, UMKM WhatsApp/Telegram CS Bot, Docker Compose stack, Technical Report & Community Launch Kit for NusaStack Sovereign AI"
+version = "1.1.0"
+description = "5-minute Quickstart, UMKM WhatsApp/Telegram CS Bot, Docker Compose stack, 12-Model Technical Report & Community Launch Kit for NusaStack Sovereign AI"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
@@ -22,7 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 dependencies = [
-    "nusastack>=2.1.0",
+    "nusastack>=2.2.0",
 ]
 
 [project.scripts]

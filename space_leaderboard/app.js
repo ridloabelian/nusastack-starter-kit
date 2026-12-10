@@ -279,6 +279,78 @@
         { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusadialek-playground" },
       ],
     },
+    {
+      stage: "Stage 2.5-Hukum",
+      project: "NusaHukum-8B v1.0",
+      task: "hukum",
+      status: "verified",
+      model: "ridloabelian/nusahukum-qwen3-8b-gguf",
+      baseModel: "Qwen/Qwen3-8B",
+      license: "Apache-2.0",
+      suite: "nusahukum-bench (n=360 unseen, 60x6 domain regulasi)",
+      baseScore: "37.50% Exact / 0.00% ID Purity",
+      ftScore: "68.61% Exact / 99.72% ID Purity",
+      edgeScore: "Standalone Q4_K_M GGUF (4.68 GiB)",
+      delta: "+31.11 pp Exact · 97.78% Fake-Pasal Reject",
+      footprintMb: 4795,
+      latencyText: "1-Click Ollama lokal (<think> ID, 0.00% drift)",
+      sizeText: "Standalone Q4_K_M (4.68 GiB) + F16 LoRA (166.5 MiB)",
+      notes: "UU-PDP 96.67%, Anti-Pasal Fiktif 88.33% (0% false abstain), Perdata/Konsumen 80%, KUHP 66.67%, Pajak 53.33%, Pesangon 26.67%.",
+      links: [
+        { label: "Model GGUF", url: "https://huggingface.co/ridloabelian/nusahukum-qwen3-8b-gguf" },
+        { label: "Model LoRA", url: "https://huggingface.co/ridloabelian/nusahukum-qwen3-8b-lora" },
+        { label: "Dataset", url: "https://huggingface.co/datasets/ridloabelian/nusahukum-bench" },
+        { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusahukum-playground" },
+      ],
+    },
+    {
+      stage: "Stage 2.5-Med",
+      project: "NusaMed-8B v1.0",
+      task: "med",
+      status: "verified",
+      model: "ridloabelian/nusamed-qwen3-8b-gguf",
+      baseModel: "Qwen/Qwen3-8B",
+      license: "Apache-2.0",
+      suite: "nusamed-bench (n=360 unseen, 60x6 domain klinis)",
+      baseScore: "29.17% Exact / 66.67% IGD Recall",
+      ftScore: "75.83% Exact / 100.00% IGD Recall",
+      edgeScore: "Standalone Q4_K_M GGUF (4.68 GiB)",
+      delta: "+46.66 pp Exact · +93.33 pp Safety Abstain",
+      footprintMb: 4795,
+      latencyText: "1-Click Ollama lokal (<think> ID 99.17%, 100% disclaimer)",
+      sizeText: "Standalone Q4_K_M (4.68 GiB) + F16 LoRA (166.5 MiB)",
+      notes: "Safety Abstention 93.33%, Edukasi Kemenkes 83.33%, Alur BPJS 80%, Kalkulasi Dosis 70%, Triase IGD 66.67% (100% recall), BPOM 61.67%.",
+      links: [
+        { label: "Model GGUF", url: "https://huggingface.co/ridloabelian/nusamed-qwen3-8b-gguf" },
+        { label: "Model LoRA", url: "https://huggingface.co/ridloabelian/nusamed-qwen3-8b-lora" },
+        { label: "Dataset", url: "https://huggingface.co/datasets/ridloabelian/nusamed-bench" },
+        { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusamed-playground" },
+      ],
+    },
+    {
+      stage: "Stage 2.5-Fin",
+      project: "NusaFin-8B v1.0",
+      task: "fin",
+      status: "verified",
+      model: "ridloabelian/nusafin-qwen3-8b-gguf",
+      baseModel: "Qwen/Qwen3-8B",
+      license: "Apache-2.0",
+      suite: "nusafin-bench (n=360 unseen, incl. sqlite3 exec)",
+      baseScore: "13.89% Exact / 0.00% SQL Exec",
+      ftScore: "63.06% Exact / 66.67% SQL Exec",
+      edgeScore: "Standalone Q4_K_M GGUF (4.68 GiB)",
+      delta: "+49.17 pp Exact · +66.67 pp SQL Exec",
+      footprintMb: 4795,
+      latencyText: "1-Click Ollama lokal (<think> ID 100.0%, 0.00% drift)",
+      sizeText: "Standalone Q4_K_M (4.68 GiB) + F16 LoRA (166.5 MiB)",
+      notes: "Fraud/OJK Abstain 100%, KUR/Arus Kas 71.67%, Text-to-SQL sqlite3 66.67%, Pajak UMKM/Coretax 51.67%, SAK EMKM 46.67%, Rekonsiliasi QRIS 41.67%.",
+      links: [
+        { label: "Model GGUF", url: "https://huggingface.co/ridloabelian/nusafin-qwen3-8b-gguf" },
+        { label: "Model LoRA", url: "https://huggingface.co/ridloabelian/nusafin-qwen3-8b-lora" },
+        { label: "Dataset", url: "https://huggingface.co/datasets/ridloabelian/nusafin-bench" },
+        { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusafin-playground" },
+      ],
+    },
   ];
 
   const FINDINGS = [
@@ -298,10 +370,18 @@
       title: "4. Domain Shift NusaVoice ASR pada FLEURS id_id vs Entitas Keuangan",
       body: "Entity ITN recall melonjak +84.11 pp (7.54% -> 91.65%, 99.24% UMKM telephony) dan formatted WER FLEURS membaik (26.48% -> 24.93%), sementara normalized WER FLEURS bergeser +1.45 pp (17.23% -> 18.68%).",
     },
+    {
+      title: "5. Multi-Step Pesangon & Rekonsiliasi QRIS pada Spesialis 8B",
+      body: "Walau NusaHukum-8B mencetak 96.67% pada UU-PDP & 97.78% penolakan pasal fiktif, domain multi-rumus ketenagakerjaan_pesangon baru mencapai 26.67% (dan NusaFin-8B pada rekonsiliasi_qris_marketplace 41.67%) — mendorong guard deterministic & eksekutor SQLite read-only di NusaStack v2.2.",
+    },
+    {
+      title: "6. Prioritas Keselamatan Klinis 100% Red-Flag IGD vs Keamanan BPOM",
+      body: "NusaMed-8B meraih 100.00% recall pada triase GAWAT_DARURAT_IGD dan 93.33% safety abstention, sementara keamanan_obat_bpom berada di 61.67% sehingga layer pre-guard klinis & penafian medis tetap diwajibkan di SDK.",
+    },
   ];
 
   const FILTERS = [
-    { id: "all", label: "Semua Model (9 Proyek)" },
+    { id: "all", label: "Semua Model (12 Proyek)" },
     { id: "ocr", label: "OCR / Vision" },
     { id: "asr", label: "Speech ASR" },
     { id: "tts", label: "Speech TTS" },
@@ -310,6 +390,9 @@
     { id: "rag", label: "8K RAG & Rerank" },
     { id: "agent", label: "Agent Tool-Call" },
     { id: "edu", label: "Edu & STEM" },
+    { id: "hukum", label: "Hukum / Legal" },
+    { id: "med", label: "Medis / IGD" },
+    { id: "fin", label: "Keuangan / SQL" },
     { id: "verif", label: "Hallucination Audit" },
   ];
 
@@ -330,10 +413,10 @@
   function renderKpis() {
     const verified = BENCHMARKS.filter((b) => b.status === "verified");
     const cards = [
-      { label: "Suite Terverifikasi", val: `${verified.length} Rilis (9 Model)`, sub: "0 kebocoran lintas split & 0 PII nyata" },
-      { label: "NusaAgent-4B / NusaEdu-8B", val: "99.76% / 69.72%", sub: "100% Abstain Tool · +26.94 pp UTBK/CPNS" },
-      { label: "NusaVerif / NusaDialek", val: "0.9824 / 100%", sub: "0.0000 flip rate · 100% JSON Code-Switch" },
-      { label: "NusaVoice & NusaSpeak", val: "17.41% / 33.73%", sub: "Zero-PyTorch ONNX ASR & MIT Neural TTS" },
+      { label: "Suite Terverifikasi", val: `${verified.length} Rilis (12 Model)`, sub: "0 kebocoran lintas split & 0 PII nyata" },
+      { label: "NusaAgent / NusaEdu", val: "99.76% / 69.72%", sub: "100% Abstain Tool · +26.94 pp UTBK/CPNS" },
+      { label: "NusaHukum / NusaMed", val: "68.61% / 75.83%", sub: "97.78% Tolak Fiktif · 100% IGD Recall" },
+      { label: "NusaFin / NusaVerif", val: "63.06% / 0.9824", sub: "66.67% SQLite Exec · 0.0000 flip rate" },
     ];
     $("kpi-strip").innerHTML = cards
       .map(
