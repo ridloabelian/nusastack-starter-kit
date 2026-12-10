@@ -247,14 +247,26 @@ class TestStarterKit(unittest.TestCase):
         self.assertIn("hf.co/ridloabelian/nusaagent-qwen3-4b-gguf:Q4_K_M", compose)
 
         tech_report = (ROOT / "docs" / "TECHNICAL_REPORT.md").read_text(encoding="utf-8")
-        self.assertIn("TamengNusa", tech_report)
-        self.assertIn("NusaRAG", tech_report)
-        self.assertIn("NusaVerif", tech_report)
-        self.assertIn("NusaAgent", tech_report)
+        for expected in (
+            "NusaDoc",
+            "NusaVoice",
+            "NusaSpeak",
+            "TamengNusa",
+            "NusaDialek",
+            "NusaRAG",
+            "NusaAgent",
+            "NusaEdu",
+            "NusaVerif",
+            "2.1.0",
+        ):
+            self.assertIn(expected, tech_report)
 
         launch_kit = (ROOT / "docs" / "COMMUNITY_LAUNCH_KIT_ID.md").read_text(encoding="utf-8")
         self.assertIn("LinkedIn", launch_kit)
         self.assertIn("Discord", launch_kit)
+        self.assertIn("NusaSpeak", launch_kit)
+        self.assertIn("NusaEdu-8B", launch_kit)
+        self.assertIn("NusaDialek-4B", launch_kit)
 
 
 if __name__ == "__main__":
