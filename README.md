@@ -1,30 +1,31 @@
-# NusaStack Starter Kit (`ridloabelian/nusastack-starter-kit` `v1.1.0`)
+# NusaStack Starter Kit (`ridloabelian/nusastack-starter-kit` `v1.2.0`)
 
 [![CI](https://github.com/ridloabelian/nusastack-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/ridloabelian/nusastack-starter-kit/actions/workflows/ci.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ridloabelian/nusastack-starter-kit/blob/main/notebooks/nusastack_5min_quickstart.ipynb)
-[![HF Collection](https://img.shields.io/badge/HF%20Collection-NusaStack%2012%20Models-yellow)](https://huggingface.co/collections/ridloabelian/nusastack-sovereign-indonesian-ai-ecosystem-6b1a3696a86cd3f073295032)
+[![HF Collection](https://img.shields.io/badge/HF%20Collection-NusaStack%2014%20Models-yellow)](https://huggingface.co/collections/ridloabelian/nusastack-sovereign-indonesian-ai-ecosystem-6b1a3696a86cd3f073295032)
+[![Live API](https://img.shields.io/badge/HF%20Space-nusastack--live--api-green)](https://huggingface.co/spaces/ridloabelian/nusastack-live-api)
 [![Leaderboard](https://img.shields.io/badge/HF%20Space-nusabench--leaderboard-blue)](https://huggingface.co/spaces/ridloabelian/nusabench-leaderboard)
 [![License](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](./LICENSE)
 
-Starter kit produksi berdaulat bahasa Indonesia untuk membangun asisten AI UMKM, spesialis vertikal (Hukum, Medis Primer/IGD, Keuangan & Text-to-SQL), dan pipeline RAG **12-model** patuh **UU PDP No. 27/2022** dalam hitungan menit di atas [`nusastack>=2.2.0`](https://pypi.org/project/nusastack/).
+Starter kit produksi berdaulat bahasa Indonesia untuk membangun asisten AI UMKM, spesialis vertikal (Hukum, Medis Primer/IGD, Keuangan & Text-to-SQL, GovTech Code, Agronomi/Maritim), dan pipeline RAG **14-model** patuh **UU PDP No. 27/2022** dalam hitungan menit di atas [`nusastack>=2.3.0`](https://pypi.org/project/nusastack/2.3.0/) dan image GHCR `ghcr.io/ridloabelian/nusastack:2.3.0`.
 
 ---
 
-## Apa Saja Isi Starter Kit `v1.1.0` Ini?
+## Apa Saja Isi Starter Kit `v1.2.0` Ini?
 
 1. **Notebook Colab 5 Menit** ([`notebooks/nusastack_5min_quickstart.ipynb`](./notebooks/nusastack_5min_quickstart.ipynb))
-   - Uji coba `pip install "nusastack>=2.2.0"`, **TamengNusa Guard & Redaksi PII**, **NusaDialek-4B Normalizer (8 Bahasa Daerah)**, **NusaRAG 8K Matryoshka**, **NusaVerif Span Auditor**, **NusaVoice ASR**, **NusaSpeak TTS Normalizer**, **Vertical Specialist Router & Guards (`NusaVerticalRouter` & `NusaSpecialistAdvisor`: `GAWAT_DARURAT_IGD`, Validasi Pasal, SQLite `SELECT`-only)**, dan **1-Click Ollama GGUF** (`NusaAgent-4B`, `NusaEdu-8B`, `NusaHukum-8B`, `NusaMed-8B`, `NusaFin-8B`, `NusaDialek-4B`).
+   - Uji coba `pip install "nusastack>=2.3.0"`, `nusastack doctor` & `nusastack init`, **TamengNusa Guard & Redaksi PII**, **NusaDialek-4B Normalizer (8 Bahasa Daerah)**, **NusaRAG 8K Matryoshka**, **NusaVerif Span Auditor**, **NusaVoice ASR**, **NusaSpeak TTS Normalizer**, **Vertical Specialist Router & Guards (`NusaVerticalRouter` & `NusaSpecialistAdvisor`: 8 domain incl. `code` & `agri`)**, dan **1-Click Ollama GGUF** (`NusaAgent-4B`, `NusaEdu-8B`, `NusaHukum-8B`, `NusaMed-8B`, `NusaFin-8B`, `NusaCode-8B`, `NusaAgri-8B`, `NusaDialek-4B`).
 2. **Bot CS UMKM WhatsApp (WAHA / Fonnte / Meta Cloud) & Telegram** ([`src/nusastack_starter/umkm_bot_server.py`](./src/nusastack_starter/umkm_bot_server.py))
    - Server webhook Python stdlib tanpa ketergantungan berat dengan korpus UMKM bawaan (QRIS MDR, PPh Final PP 55/2022, PPN 2025 PMK 131/2024, kebijakan keamanan UU-PDP & anti-`.apk`).
 3. **Stack Docker Compose 1-Perintah** ([`docker-compose.umkm.yml`](./docker-compose.umkm.yml))
-   - Menjalankan `ollama` + `nusastack` (`:8765`, termasuk `POST /v1/specialists/route`, `POST /v1/specialists/consult`, `POST /v1/audio/speech` & `POST /v1/dialect/normalize`) + `umkm-bot` (`:8790`) + profil opsional `waha` (`:3000`).
+   - Menjalankan `ollama` + `ghcr.io/ridloabelian/nusastack:2.3.0` (`:8765`, termasuk `POST /v1/specialists/route`, `POST /v1/specialists/consult`, `POST /v1/audio/speech` & `POST /v1/dialect/normalize`) + `umkm-bot` (`:8790`) + profil opsional `waha` (`:3000`).
 4. **Laporan Teknis & Kit Peluncuran Komunitas**
-   - [`docs/TECHNICAL_REPORT.md`](./docs/TECHNICAL_REPORT.md) — Laporan teknis bergaya arXiv mencakup arsitektur 12 model, metodologi *clean-room zero-leakage*, kepatuhan UU PDP, penemuan kuantisasi selektif ModernBERT `GeGLU`, dan tabel benchmark terukur seluruh 12 proyek.
-   - [`docs/COMMUNITY_LAUNCH_KIT_ID.md`](./docs/COMMUNITY_LAUNCH_KIT_ID.md) — Artikel HF Community, post LinkedIn, utas X/Twitter, dan pengumuman Discord/Telegram siap publikasi untuk rilis `v2.2.0` (`12` Model).
+   - [`docs/TECHNICAL_REPORT.md`](./docs/TECHNICAL_REPORT.md) — Laporan teknis bergaya arXiv mencakup arsitektur 14 model, metodologi *clean-room zero-leakage*, kepatuhan UU PDP, penemuan kuantisasi selektif ModernBERT `GeGLU`, dan tabel benchmark terukur seluruh 14 proyek.
+   - [`docs/COMMUNITY_LAUNCH_KIT_ID.md`](./docs/COMMUNITY_LAUNCH_KIT_ID.md) — Artikel HF Community, post LinkedIn, utas X/Twitter, dan pengumuman Discord/Telegram siap publikasi untuk rilis `v2.3.0` (`14` Model).
 
 ---
 
-## Quickstart 1-Klik Ollama Standalone GGUF (6 Model)
+## Quickstart 1-Klik Ollama Standalone GGUF (8 Model)
 
 ```bash
 # 1. NusaAgent-4B (Tool-Calling, Rupiah Shorthand, Abstention & Anti-Injection):
@@ -42,7 +43,13 @@ ollama run hf.co/ridloabelian/nusamed-qwen3-8b-gguf:Q4_K_M
 # 5. NusaFin-8B (SAK EMKM, Pajak UMKM PP 55/2022 & Coretax, QRIS/KUR & Text-to-SQL):
 ollama run hf.co/ridloabelian/nusafin-qwen3-8b-gguf:Q4_K_M
 
-# 6. NusaDialek-4B (8 Bahasa Daerah Nusantara & Konversi Register Ngoko/Krama/Lemes):
+# 6. NusaCode-8B (GovTech CoreTax, QRIS EMVCo/BI-SNAP, SATUSEHAT FHIR, SQLite & UU-PDP Security):
+ollama run hf.co/ridloabelian/nusacode-qwen3-8b-gguf:Q4_K_M
+
+# 7. NusaAgri-8B (Agronomi PHT/IPM, Pupuk/Irigasi, Akuakultur Bioflok/Vaname & Maritim BMKG):
+ollama run hf.co/ridloabelian/nusaagri-qwen3-8b-gguf:Q4_K_M
+
+# 8. NusaDialek-4B (8 Bahasa Daerah Nusantara & Konversi Register Ngoko/Krama/Lemes):
 ollama run hf.co/ridloabelian/nusadialek-qwen3-4b-gguf:Q4_K_M
 ```
 

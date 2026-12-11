@@ -259,8 +259,10 @@ class TestStarterKit(unittest.TestCase):
             "NusaHukum",
             "NusaMed",
             "NusaFin",
+            "NusaCode",
+            "NusaAgri",
             "NusaVerif",
-            "2.2.0",
+            "2.3.0",
         ):
             self.assertIn(expected, tech_report)
 
@@ -272,8 +274,10 @@ class TestStarterKit(unittest.TestCase):
         self.assertIn("NusaHukum-8B", launch_kit)
         self.assertIn("NusaMed-8B", launch_kit)
         self.assertIn("NusaFin-8B", launch_kit)
+        self.assertIn("NusaCode-8B", launch_kit)
+        self.assertIn("NusaAgri-8B", launch_kit)
         self.assertIn("NusaDialek-4B", launch_kit)
-        self.assertIn("2.2.0", launch_kit)
+        self.assertIn("2.3.0", launch_kit)
 
 
 if __name__ == "__main__":

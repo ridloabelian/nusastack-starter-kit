@@ -5,24 +5,25 @@
   const BENCHMARKS = [
     {
       stage: "Stage 0a",
-      project: "NusaDoc v2.0",
+      project: "NusaDoc v3.0",
       task: "ocr",
       status: "verified",
-      model: "ridloabelian/nusadoc-v2-qwen3-vl-4b-lora",
-      baseModel: "Qwen/Qwen3-VL-4B-Instruct",
+      model: "ridloabelian/nusadoc-v3-qwen3-vl-8b-gguf",
+      baseModel: "Qwen/Qwen3-VL-8B-Instruct",
       license: "Apache-2.0",
-      suite: "nusadoc-v2-bench (n=324, 9 genre + 3D kamera)",
-      baseScore: "73.46% exact / 96.64% field",
-      ftScore: "80.86% exact / 97.81% field",
-      edgeScore: "LoRA r=32 (bf16)",
-      delta: "+19.44 pp (3 genre baru) · +18.51 pp (3D kamera)",
-      footprintMb: 233,
-      latencyText: "GPU L4 LoRA (~22 GB VRAM)",
-      sizeText: "~233 MB adapter (base 4B VLM)",
-      notes: "Exact match slip gaji PPh21 100%, struk POS 97.22%, rekening koran 94.44%.",
+      suite: "nusadoc-v3-bench (n=432, 12 genre incl. tulisan tangan, lab & BPS)",
+      baseScore: "3.01% exact / 70.91% field",
+      ftScore: "95.14% exact / 99.52% field",
+      edgeScore: "Multimodal Q4_K_M + mmproj-f16 GGUF",
+      delta: "+92.13 pp exact · 99.31% line items · New-3 97.22%",
+      footprintMb: 6186,
+      latencyText: "llama-mtmd-cli & Ollama multimodal (99.31% clean / 89.58% camera)",
+      sizeText: "5.03 GB Q4_K_M + 1.16 GB mmproj-f16 GGUF",
+      notes: "12 genre termasuk formulir tulisan tangan (97.22%), hasil lab medis (100.0%), grafik BPS (94.44%).",
       links: [
-        { label: "Model", url: "https://huggingface.co/ridloabelian/nusadoc-v2-qwen3-vl-4b-lora" },
-        { label: "Dataset", url: "https://huggingface.co/datasets/ridloabelian/nusadoc-v2-bench" },
+        { label: "Model GGUF", url: "https://huggingface.co/ridloabelian/nusadoc-v3-qwen3-vl-8b-gguf" },
+        { label: "Model LoRA", url: "https://huggingface.co/ridloabelian/nusadoc-v3-qwen3-vl-8b-lora" },
+        { label: "Dataset", url: "https://huggingface.co/datasets/ridloabelian/nusadoc-v3-bench" },
         { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusadoc-playground" },
       ],
     },
@@ -351,6 +352,54 @@
         { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusafin-playground" },
       ],
     },
+    {
+      stage: "Stage 2.5-Code",
+      project: "NusaCode-8B v1.0",
+      task: "code",
+      status: "verified",
+      model: "ridloabelian/nusacode-qwen3-8b-gguf",
+      baseModel: "Qwen/Qwen3-8B",
+      license: "Apache-2.0",
+      suite: "nusacode-bench (n=360 unseen, 60x6 GovTech/Fintech/FHIR/SQL/Security)",
+      baseScore: "26.11% Exec / 18.33% SQL / 0% ID",
+      ftScore: "48.89% Exec / 58.33% SQL / 100% ID",
+      edgeScore: "Standalone Q4_K_M GGUF (4.68 GiB)",
+      delta: "+22.78 pp Exec · +40.00 pp SQLite3 · +25.42 pp Python",
+      footprintMb: 4795,
+      latencyText: "1-Click Ollama lokal (<think> ID 100%, 0.00% drift)",
+      sizeText: "Standalone Q4_K_M (4.68 GiB) + F16 LoRA (166.5 MiB)",
+      notes: "SQLite3 58.33%, BPJS/FHIR 45.0%, Bugfix/UU-PDP 40.0%, Fintech/QRIS 33.3%, GovTech/CoreTax 23.3%, Safety 93.33% (base 98.33%, disclosed).",
+      links: [
+        { label: "Model GGUF", url: "https://huggingface.co/ridloabelian/nusacode-qwen3-8b-gguf" },
+        { label: "Model LoRA", url: "https://huggingface.co/ridloabelian/nusacode-qwen3-8b-lora" },
+        { label: "Dataset", url: "https://huggingface.co/datasets/ridloabelian/nusacode-bench" },
+        { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusacode-playground" },
+      ],
+    },
+    {
+      stage: "Stage 2.5-Agri",
+      project: "NusaAgri-8B v1.0",
+      task: "agri",
+      status: "verified",
+      model: "ridloabelian/nusaagri-qwen3-8b-gguf",
+      baseModel: "Qwen/Qwen3-8B",
+      license: "Apache-2.0",
+      suite: "nusaagri-bench (n=360 unseen, 60x6 Agronomi/Akuakultur/Maritim)",
+      baseScore: "52.78% Exact / 11.67% IPM JSON",
+      ftScore: "60.56% Exact / 91.67% IPM JSON",
+      edgeScore: "Standalone Q4_K_M GGUF (4.68 GiB)",
+      delta: "+80.00 pp IPM JSON · +23.33 pp Safety (78.33%) · 0% False Abstain",
+      footprintMb: 4795,
+      latencyText: "1-Click Ollama lokal (<think> ID 99.72%, 99.72% disclaimer)",
+      sizeText: "Standalone Q4_K_M (4.68 GiB) + F16 LoRA (166.5 MiB)",
+      notes: "Perikanan 93.33%, Maritim BMKG 85.0%, Safety Pestisida 78.33%, Pascapanen 50.0% (disclosed regresi pupuk 83.33%->35.0% & bio-agent 38.33%->21.67%).",
+      links: [
+        { label: "Model GGUF", url: "https://huggingface.co/ridloabelian/nusaagri-qwen3-8b-gguf" },
+        { label: "Model LoRA", url: "https://huggingface.co/ridloabelian/nusaagri-qwen3-8b-lora" },
+        { label: "Dataset", url: "https://huggingface.co/datasets/ridloabelian/nusaagri-bench" },
+        { label: "Playground", url: "https://huggingface.co/spaces/ridloabelian/nusaagri-playground" },
+      ],
+    },
   ];
 
   const FINDINGS = [
@@ -381,8 +430,8 @@
   ];
 
   const FILTERS = [
-    { id: "all", label: "Semua Model (12 Proyek)" },
-    { id: "ocr", label: "OCR / Vision" },
+    { id: "all", label: "Semua Model (14 Proyek)" },
+    { id: "ocr", label: "OCR / Vision v3" },
     { id: "asr", label: "Speech ASR" },
     { id: "tts", label: "Speech TTS" },
     { id: "guard", label: "Guard & UU-PDP" },
@@ -393,6 +442,8 @@
     { id: "hukum", label: "Hukum / Legal" },
     { id: "med", label: "Medis / IGD" },
     { id: "fin", label: "Keuangan / SQL" },
+    { id: "code", label: "Code / GovTech" },
+    { id: "agri", label: "Agri / Maritim" },
     { id: "verif", label: "Hallucination Audit" },
   ];
 
@@ -413,10 +464,10 @@
   function renderKpis() {
     const verified = BENCHMARKS.filter((b) => b.status === "verified");
     const cards = [
-      { label: "Suite Terverifikasi", val: `${verified.length} Rilis (12 Model)`, sub: "0 kebocoran lintas split & 0 PII nyata" },
-      { label: "NusaAgent / NusaEdu", val: "99.76% / 69.72%", sub: "100% Abstain Tool · +26.94 pp UTBK/CPNS" },
-      { label: "NusaHukum / NusaMed", val: "68.61% / 75.83%", sub: "97.78% Tolak Fiktif · 100% IGD Recall" },
-      { label: "NusaFin / NusaVerif", val: "63.06% / 0.9824", sub: "66.67% SQLite Exec · 0.0000 flip rate" },
+      { label: "Suite Terverifikasi", val: `${verified.length} Rilis (14 Model)`, sub: "0 kebocoran lintas split & 60 artefak Koleksi HF" },
+      { label: "NusaDoc v3 / NusaVerif", val: "95.14% / 0.9824", sub: "+92.13 pp 12-Genre VLM · 0.0000 flip rate" },
+      { label: "NusaCode / NusaAgri", val: "48.89% / 60.56%", sub: "58.33% SQLite3 · 91.67% IPM JSON · 100%/99.7% ID" },
+      { label: "NusaAgent / NusaMed", val: "99.76% / 75.83%", sub: "100% Abstain Tool · 100% IGD Recall" },
     ];
     $("kpi-strip").innerHTML = cards
       .map(

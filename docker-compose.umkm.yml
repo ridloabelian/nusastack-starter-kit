@@ -14,11 +14,8 @@ services:
       retries: 10
 
   nusastack:
-    image: python:3.12-slim
+    image: ghcr.io/ridloabelian/nusastack:2.3.0
     container_name: nusastack-api
-    command: >
-      sh -c "pip install --no-cache-dir 'nusastack>=2.2.0' &&
-      nusastack serve --host 0.0.0.0 --port 8765"
     environment:
       - NUSASTACK_AGENT_URL=http://ollama:11434/v1/chat/completions
       - NUSASTACK_AGENT_MODE=auto
