@@ -3,7 +3,8 @@
 **Author:** Ridlo Abelian (`ridloabelian`)  
 **Repositories:** [`ridloabelian/nusastack`](https://github.com/ridloabelian/nusastack) · [`ridloabelian/nusastack-starter-kit`](https://github.com/ridloabelian/nusastack-starter-kit)  
 **Official HF Collection:** [`NusaStack — Sovereign Indonesian AI Ecosystem`](https://huggingface.co/collections/ridloabelian/nusastack-sovereign-indonesian-ai-ecosystem-6b1a3696a86cd3f073295032)  
-**Interactive & Live Spaces:** [`nusastack-live-api`](https://huggingface.co/spaces/ridloabelian/nusastack-live-api) · [`nusastack-playground`](https://huggingface.co/spaces/ridloabelian/nusastack-playground) · [`nusabench-leaderboard`](https://huggingface.co/spaces/ridloabelian/nusabench-leaderboard) · [`ecosystem-hub`](https://huggingface.co/spaces/ridloabelian/ecosystem-hub)  
+**Interactive & Live Spaces:** [`nusastack-studio`](https://nusastack-studio.ridloabelian.workers.dev) · [`nusastack-live-api`](https://huggingface.co/spaces/ridloabelian/nusastack-live-api) · [`nusastack-playground`](https://huggingface.co/spaces/ridloabelian/nusastack-playground) · [`nusabench-leaderboard`](https://huggingface.co/spaces/ridloabelian/nusabench-leaderboard) · [`ecosystem-hub`](https://huggingface.co/spaces/ridloabelian/ecosystem-hub)  
+**Preprint / Benchmark Suite:** `NusaBench 1.0` ([`ridloabelian/nusabench`](https://huggingface.co/datasets/ridloabelian/nusabench)) · `WAVE6_PENDING_ARXIV_URL`  
 **License:** Apache-2.0 (Code, Datasets, LoRA/GGUF) / MIT (ONNX Encoder & ASR Weights)
 
 ---
@@ -170,3 +171,14 @@ With **NusaStack `v2.3.0`**, all 14 Wave 1–5 models are verified, SHA-256 pinn
 - **Vertical Router & Safety Guards (`nusastack.specialists`):** Deterministic zero-PyTorch classifier (`NusaVerticalRouter`) & `NusaSpecialistAdvisor` enforcing `GAWAT_DARURAT_IGD` emergency alerts, statutory article upper-bound validation, and `SELECT`-only `sqlite3` execution with `set_authorizer` sandboxing.
 
 Future work targets hybrid BM25 + dense fusion inside `NusaRAGRetriever`, tool-augmented Python/SQLite verification loops during inference for `NusaHukum` and `NusaFin`, adaptive `SpeechT5` quantization below `0.3×` RTF, and WebGPU/WebNN browser acceleration across `nusastack-playground`.
+
+---
+
+## 8. Wave 6 Expansion (`NusaStack v2.4.0` — 15 Models, `NusaBench 1.0`, Web Studio & Ecosystem Integrations)
+
+Building directly on the verified Wave 1–5 foundation (`v2.3.0`, 14 models), **NusaStack v2.4.0** (Starter Kit **`v1.3.0`**) expands the ecosystem to **15 verified models**, introducing **`NusaAgent-8B v2.0`**, **Wave 6 upgrades for `NusaCode-8B v2.0` & `NusaAgri-8B v2.0`**, consolidated clean-room benchmark suite **`NusaBench 1.0`**, Cloudflare Web Studio (`https://nusastack-studio.ridloabelian.workers.dev`), zero-dependency LangChain/LlamaIndex/MCP client integrations, and the cross-platform `nusastack bundle` installer generator:
+
+- **Stage 2.5-Orchestrator (`NusaAgent-8B v2.0`, `ridloabelian/nusaagent-v2-qwen3-8b-gguf`):** 8B multi-step MCP & Indonesian tool-calling orchestrator paired alongside edge `NusaAgent-4B` (`nusaagent-4b` retained for low-VRAM edge execution). Evaluated on `ridloabelian/nusatool-v2-bench`: `WAVE6_PENDING_NUSAAGENT_V2_METRICS`.
+- **Stage 2.5-Code (`NusaCode-8B v2.0`, `ridloabelian/nusacode-qwen3-8b-gguf`):** Wave 6 upgrade for GovTech CoreTax, QRIS EMVCo/BI-SNAP, SATUSEHAT FHIR, SQLite analytics & UU-PDP security patches: `WAVE6_PENDING_NUSACODE_V2_METRICS`.
+- **Stage 2.5-Agri (`NusaAgri-8B v2.0`, `ridloabelian/nusaagri-qwen3-8b-gguf`):** Wave 6 upgrade fixing fertilizer/irrigation calculation and PHT bio-agent regressions while preserving Kementan/KKP safety: `WAVE6_PENDING_NUSAAGRI_V2_METRICS`.
+- **Cloudflare Web Studio & Ecosystem Integrations:** Interactive Web Studio (`https://nusastack-studio.ridloabelian.workers.dev`), duck-typed LangChain (`integrations/langchain_nusastack.py`) & LlamaIndex (`integrations/llamaindex_nusastack.py`) packages, IDE MCP bundle (`integrations/mcp_clients_bundle.json`, [`AWESOME_MCP_LISTING.md`](./AWESOME_MCP_LISTING.md)), and `nusastack bundle --profile edge|umkm|govtech|agri|developer|full --os linux|macos|windows`.

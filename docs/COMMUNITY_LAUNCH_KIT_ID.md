@@ -1,6 +1,8 @@
 # NusaStack Community Launch Kit (Bahasa Indonesia)
 
-Kumpulan materi siap publikasi untuk peluncuran **NusaStack v2.3.0 (`14` Model Terverifikasi)**, **Starter Kit UMKM `v1.2.0`**, **Live Edge API & Explorer Space (`ridloabelian/nusastack-live-api`)**, **GHCR Container (`ghcr.io/ridloabelian/nusastack:2.3.0`)**, **Koleksi Resmi Hugging Face (`60` Artefak)**, dan **NusaBench Leaderboard**.
+Kumpulan materi siap publikasi untuk peluncuran **NusaStack v2.4.0 (`15` Model Terverifikasi — Wave 6)**, **Starter Kit UMKM `v1.3.0`**, **NusaStack Web Studio (`https://nusastack-studio.ridloabelian.workers.dev`)**, **Live Edge API (`https://nusastack-edge-api.ridloabelian.workers.dev`)**, **GHCR Container (`ghcr.io/ridloabelian/nusastack:2.4.0`)**, **NusaBench 1.0 (`ridloabelian/nusabench`)**, dan **Koleksi Resmi Hugging Face**.
+
+*(Catatan rilis Wave 5 `v2.3.0` tetap tersedia sebagai baseline terukur di bawah).*
 
 ---
 
@@ -73,3 +75,15 @@ Hari ini ekosistem AI terbuka berbahasa Indonesia bertambah lengkap: **NusaStack
 ## 3. Utas X / Twitter Thread & 4. Pengumuman Discord / Telegram
 
 - **X/Twitter & Discord/Telegram Wave 5 (`v2.3.0`):** `pip install nusastack==2.3.0` · `nusastack init` · `ghcr.io/ridloabelian/nusastack:2.3.0` · Live Edge API `https://nusastack-edge-api.ridloabelian.workers.dev` · `NusaCode-8B` (`48.89%` exec / `58.33%` SQL) · `NusaAgri-8B` (`60.56%` exact / `91.67%` IPM JSON) · `NusaDoc v3.0` (`95.14%` exact / `99.52%` field, 12 genre).
+
+---
+
+## 5. Rilis Terbaru Wave 6 (`NusaStack v2.4.0` + `Starter Kit v1.3.0` — 15 Model)
+
+**Judul:** *NusaStack v2.4.0: Ekosistem 15 Model AI Berdaulat Indonesia (NusaAgent-8B v2.0, NusaCode v2.0, NusaAgri v2.0, Web Studio, NusaBench 1.0 & One-Click Bundler)*
+
+- **Web Studio Interaktif:** `https://nusastack-studio.ridloabelian.workers.dev` (Playground Edge API + Navigator 15 Model + Generator Perintah Ollama/GGUF/Docker + WASM & ArXiv `WAVE6_PENDING_ARXIV_URL`)
+- **NusaAgent-8B v2.0 (`nusaagent-v2-qwen3-8b-gguf`):** Orkestrator multi-step MCP & tool-calling baru (`WAVE6_PENDING_NUSAAGENT_V2_METRICS`), mendampingi `NusaAgent-4B` di perangkat edge.
+- **NusaCode-8B v2.0 (`nusacode-qwen3-8b-gguf`):** `WAVE6_PENDING_NUSACODE_V2_METRICS`.
+- **NusaAgri-8B v2.0 (`nusaagri-qwen3-8b-gguf`):** `WAVE6_PENDING_NUSAAGRI_V2_METRICS`.
+- **Integrasi LangChain, LlamaIndex, MCP IDE & `nusastack bundle`:** `pip install nusastack==2.4.0 && nusastack bundle --profile developer --os all` menghasilkan `install.sh` (Linux/macOS), `install.ps1` (Windows), `docker-compose.yml`, dan `mcp_clients_bundle.json` (Claude Desktop, Cursor, VS Code, Antigravity CLI). Lihat juga [`AWESOME_MCP_LISTING.md`](./AWESOME_MCP_LISTING.md).

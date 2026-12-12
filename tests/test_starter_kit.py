@@ -255,6 +255,7 @@ class TestStarterKit(unittest.TestCase):
             "NusaDialek",
             "NusaRAG",
             "NusaAgent",
+            "NusaAgent-8B v2.0",
             "NusaEdu",
             "NusaHukum",
             "NusaMed",
@@ -263,6 +264,7 @@ class TestStarterKit(unittest.TestCase):
             "NusaAgri",
             "NusaVerif",
             "2.3.0",
+            "2.4.0",
         ):
             self.assertIn(expected, tech_report)
 
@@ -277,7 +279,13 @@ class TestStarterKit(unittest.TestCase):
         self.assertIn("NusaCode-8B", launch_kit)
         self.assertIn("NusaAgri-8B", launch_kit)
         self.assertIn("NusaDialek-4B", launch_kit)
-        self.assertIn("2.3.0", launch_kit)
+        self.assertIn("NusaAgent-8B v2.0", launch_kit)
+        self.assertIn("2.4.0", launch_kit)
+
+        awesome_mcp = (ROOT / "docs" / "AWESOME_MCP_LISTING.md").read_text(encoding="utf-8")
+        self.assertIn("nusastack_guard", awesome_mcp)
+        self.assertIn("nusastack-studio.ridloabelian.workers.dev", awesome_mcp)
+        self.assertIn("Cursor", awesome_mcp)
 
 
 if __name__ == "__main__":
